@@ -83,7 +83,7 @@ nav a:hover { color: var(--cheese); }
 
 /* hero */
 .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
-h1 { font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.15; letter-spacing: -.04em; max-width: 21ch; }
+h1 { font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.15; letter-spacing: -.04em; max-width: 16ch; }
 .lead { margin-top: 1.5rem; max-width: 54ch; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.25rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; padding: .8rem 1.4rem; border: 0; border-radius: .6rem; font: inherit; cursor: pointer; text-decoration: none; background: var(--button); color: var(--cream); }
@@ -108,21 +108,23 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.3; letter-spacing:
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); max-width: 34rem; margin-inline: auto; }
 .phones .shot { border-radius: 1.25rem; }
 .phones .shot:last-child { margin-top: 2.5rem; }
-.text .button { margin-top: .75rem; }
 
-/* the boxes of the app, title sitting in the border */
-.panel { position: relative; margin-top: clamp(4.5rem, 10vw, 8rem); border: 1px solid var(--crust); border-radius: .75rem; padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem); }
-.panel > h2 { position: absolute; top: 0; left: 1rem; translate: 0 -50%; padding-inline: .6rem; background: var(--bg); font-size: 1.1rem; letter-spacing: 0; }
-.list { display: grid; grid-template-columns: 13rem 1fr; gap: 1.1rem 2rem; }
-.list dt { display: flex; align-items: center; align-self: start; gap: .75rem; color: var(--cream); }
-.list .icon { color: var(--cheese); }
-.list dd { color: var(--soft); max-width: 60ch; }
+/* what else it does, only by name */
+.also { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2rem; margin: clamp(4.5rem, 10vw, 8rem) 0 0; padding: 0; list-style: none; }
+.also li { display: flex; align-items: center; gap: .75rem; }
+.also .icon { color: var(--cheese); }
 
-.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 5vw, 4rem); }
-.faq summary { list-style: none; pointer-events: none; }
+.faq { max-width: 44rem; margin: clamp(4.5rem, 10vw, 8rem) auto 0; }
+.faq h2 { margin-bottom: 1rem; }
+.faq details { border-top: 1px solid var(--button); }
+.faq details:last-child { border-bottom: 1px solid var(--button); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.1rem; list-style: none; cursor: pointer; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq h3 { font-size: 1rem; }
-.faq p { margin-top: .5rem; color: var(--soft); font-size: .9375rem; }
+.faq summary::after { content: "+"; color: var(--cheese); font-size: 1.25rem; line-height: 1; }
+.faq details[open] summary::after { content: "-"; }
+.faq summary:hover { color: var(--cheese); }
+.faq h3 { font-size: 1rem; line-height: 1.45; }
+.faq p { margin-bottom: 1.25rem; color: var(--soft); font-size: .9375rem; max-width: 60ch; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(4rem, 8vw, 6rem); padding-block: 2rem 3rem; font-size: .875rem; color: var(--soft); }
 footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
@@ -156,27 +158,14 @@ footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   .phones .shot { border-radius: .9rem; }
   .phones .shot:last-child { margin-top: 1.5rem; }
 
-  .row, .panel { --gap: 4rem; }
-  .row { padding-top: var(--gap); gap: 1.75rem; }
-  .panel { margin-top: var(--gap); padding: 2rem 1.25rem 1.5rem; }
-  .list dd { font-size: .9375rem; }
-
-  .faq { gap: 0; }
-  .faq details + details { border-top: 1px solid var(--button); }
-  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .9rem; pointer-events: auto; cursor: pointer; }
-  .faq summary::after { content: "+"; color: var(--cheese); font-size: 1.25rem; line-height: 1; }
-  .faq details[open] summary::after { content: "-"; }
-  .faq h3 { line-height: 1.45; }
-  .faq p { margin: 0 0 1.1rem; }
-
+  .row { padding-top: 4rem; gap: 1.75rem; }
+  .also { display: grid; grid-template-columns: 1fr 1fr; margin-top: 3.5rem; font-size: .9375rem; }
+  .faq { margin-top: 4rem; }
   footer { margin-top: 2.5rem; padding-block: 1rem 2rem; }
   footer a { padding-block: .6rem; }
 
-  .row, .row.flip, .faq { grid-template-columns: minmax(0, 1fr); }
+  .row, .row.flip { grid-template-columns: minmax(0, 1fr); }
   .row.flip .text { order: 0; }
-  .list { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
-  .list dd { margin-bottom: 1rem; }
-  .list dd:last-child { margin-bottom: 0; }
   nav { gap: 1.1rem; font-size: .9375rem; }
 }
 
