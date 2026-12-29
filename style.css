@@ -138,9 +138,9 @@ footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   /* the window keeps a readable size and runs off the right edge */
   .shot.top { aspect-ratio: auto; height: 15rem; width: auto; margin-right: -1.25rem; border-right: 0; border-radius: .75rem 0 0 0; }
   .shot.top img { width: max(41rem, 100%); max-width: none; }
-  /* the same picture closer up and from edge to edge, so it can be read */
-  .settings { margin-inline: -1.25rem; }
-  .settings .shot { border: 0; border-radius: 0; mask-image: linear-gradient(#000 82%, transparent); }
+  /* the same pictures closer up and from edge to edge, so it can be read */
+  .close { margin-inline: -1.25rem; }
+  .close .shot { border: 0; border-radius: 0; mask-image: linear-gradient(#000 82%, transparent); }
   /* trims the empty sides, so the text gets bigger */
   .shot[src*="launch"] { aspect-ratio: 5 / 4; object-fit: cover; }
 
