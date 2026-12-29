@@ -75,15 +75,18 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 @keyframes shine { to { background-position: 22.93em 0; } }
 
 nav { display: flex; gap: 1.75rem; }
-nav a { color: var(--soft); text-decoration: none; }
+nav a { display: flex; align-items: center; gap: .55rem; color: var(--soft); text-decoration: none; }
 nav a:hover { color: var(--cheese); }
+
+.icon { flex: none; width: 1.15em; height: 1.15em; fill: currentColor; }
+.icon.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* hero */
 .hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
 h1 { font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.15; letter-spacing: -.04em; max-width: 21ch; }
 .lead { margin-top: 1.5rem; max-width: 54ch; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.25rem; }
-.button { padding: .8rem 1.4rem; border-radius: .6rem; text-decoration: none; background: var(--button); color: var(--cream); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; padding: .8rem 1.4rem; border: 0; border-radius: .6rem; font: inherit; cursor: pointer; text-decoration: none; background: var(--button); color: var(--cream); }
 .button:hover { background: #6a4823; color: var(--cream); }
 .button.main { background: var(--cheese); color: var(--bg); }
 .button.main:hover { background: var(--melt); color: var(--bg); }
@@ -92,7 +95,7 @@ h1 { font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.15; letter-spacing: -
 .shot { border: 1px solid var(--button); border-radius: .75rem; background: var(--panel); width: 100%; }
 
 /* the lower half of the window is empty, let it fade out */
-.shot.top { aspect-ratio: 1568 / 640; object-fit: cover; object-position: top; border-bottom: 0; border-radius: .75rem .75rem 0 0; mask-image: linear-gradient(#000 60%, transparent); }
+.shot.top { aspect-ratio: 1568 / 640; overflow: hidden; border-bottom: 0; border-radius: .75rem .75rem 0 0; mask-image: linear-gradient(#000 60%, transparent); }
 
 /* two columns, text and picture */
 .row { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-top: clamp(4.5rem, 10vw, 8rem); }
@@ -105,17 +108,58 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.3; letter-spacing:
 .panel { position: relative; margin-top: clamp(4.5rem, 10vw, 8rem); border: 1px solid var(--crust); border-radius: .75rem; padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem); }
 .panel > h2 { position: absolute; top: 0; left: 1rem; translate: 0 -50%; padding-inline: .6rem; background: var(--bg); font-size: 1.1rem; letter-spacing: 0; }
 .list { display: grid; grid-template-columns: 13rem 1fr; gap: 1.1rem 2rem; }
-.list dt { color: var(--cream); }
+.list dt { display: flex; align-items: center; align-self: start; gap: .75rem; color: var(--cream); }
+.list .icon { color: var(--cheese); }
 .list dd { color: var(--soft); max-width: 60ch; }
 
 .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 5vw, 4rem); }
+.faq summary { list-style: none; pointer-events: none; }
+.faq summary::-webkit-details-marker { display: none; }
 .faq h3 { font-size: 1rem; }
 .faq p { margin-top: .5rem; color: var(--soft); font-size: .9375rem; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(4rem, 8vw, 6rem); padding-block: 2rem 3rem; font-size: .875rem; color: var(--soft); }
 footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
+.on-phone { display: none; }
+.phone .on-phone { display: block; }
+.phone .button.on-phone { display: inline-flex; }
+.phone .on-pc { display: none; }
+
 @media (max-width: 48rem) {
+  .wide, nav .wide { display: none; }
+
+  header { padding-block: 1rem; }
+  nav a { padding-block: .6rem; }
+  .hero { padding-block: 1.75rem 2.5rem; }
+  .lead { margin-top: 1.1rem; }
+  .actions { margin-top: 1.75rem; gap: .75rem; }
+
+  /* the window keeps a readable size and runs off the right edge */
+  .shot.top { aspect-ratio: auto; height: 15rem; width: auto; margin-right: -1.25rem; border-right: 0; border-radius: .75rem 0 0 0; }
+  .shot.top img { width: max(41rem, 100%); max-width: none; }
+  /* the same picture closer up and from edge to edge, so it can be read */
+  .settings { margin-inline: -1.25rem; }
+  .settings .shot { border: 0; border-radius: 0; mask-image: linear-gradient(#000 82%, transparent); }
+  /* trims the empty sides, so the text gets bigger */
+  .shot[src*="launch"] { aspect-ratio: 5 / 4; object-fit: cover; }
+
+  .row, .panel { --gap: 4rem; }
+  .row { padding-top: var(--gap); gap: 1.75rem; }
+  .panel { margin-top: var(--gap); padding: 2rem 1.25rem 1.5rem; }
+  .list dd { font-size: .9375rem; }
+
+  .faq { gap: 0; }
+  .faq details + details { border-top: 1px solid var(--button); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .9rem; pointer-events: auto; cursor: pointer; }
+  .faq summary::after { content: "+"; color: var(--cheese); font-size: 1.25rem; line-height: 1; }
+  .faq details[open] summary::after { content: "-"; }
+  .faq h3 { line-height: 1.45; }
+  .faq p { margin: 0 0 1.1rem; }
+
+  footer { margin-top: 2.5rem; padding-block: 1rem 2rem; }
+  footer a { padding-block: .6rem; }
+
   .row, .row.flip, .faq { grid-template-columns: minmax(0, 1fr); }
   .row.flip .text { order: 0; }
   .list { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
@@ -125,7 +169,7 @@ footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 }
 
 @media (max-width: 26rem) {
-  .actions .button { width: 100%; text-align: center; }
+  .actions .button { width: 100%; padding-inline: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

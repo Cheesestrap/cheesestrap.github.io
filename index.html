@@ -19,6 +19,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="font/Hack-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // a setup is no use on a phone, those get a button that shares the link
+    if (/Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+      document.documentElement.classList.add("phone");
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,8 +31,8 @@
   <header class="wrap">
     <a class="brand" href="/"><img src="img/logo-256.png" width="32" height="32" alt=""><span class="shine">Cheesestrap</span></a>
     <nav aria-label="Main">
-      <a href="#questions">Questions</a>
-      <a href="https://github.com/Cheesestrap/Cheesestrap">GitHub</a>
+      <a class="wide" href="#questions">Questions</a>
+      <a href="https://github.com/Cheesestrap/Cheesestrap"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
     </nav>
   </header>
 
@@ -36,13 +41,15 @@
       <h1>A small Roblox launcher for Windows</h1>
       <p class="lead">Cheesestrap installs Roblox, updates it before every launch and stays out of your way while you play.</p>
       <div class="actions">
-        <a class="button main" href="https://github.com/Cheesestrap/Cheesestrap/releases/latest/download/Cheesestrap-Setup.exe">Download for Windows</a>
-        <a class="button" href="https://github.com/Cheesestrap/Cheesestrap">View the source</a>
+        <a class="button main on-pc" href="https://github.com/Cheesestrap/Cheesestrap/releases/latest/download/Cheesestrap-Setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Download for Windows</a>
+        <button class="button main on-phone" id="share" type="button"><svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></svg><span>Send link to my PC</span></button>
+        <a class="button" href="https://github.com/Cheesestrap/Cheesestrap"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View the source</a>
       </div>
-      <p class="needs">Free and open source. Windows 10 or 11, 64-bit, about 8 MB.</p>
+      <p class="needs on-pc">Free and open source. Windows 10 or 11, 64-bit, about 8 MB.</p>
+      <p class="needs on-phone">Cheesestrap runs on Windows 10 and 11. Send yourself the link and open it there.</p>
     </section>
 
-    <img class="shot top" src="img/main.png" width="1568" height="972" alt="The Cheesestrap window: a menu on the left, the installed and latest Roblox version with a play button on the right, and a log below.">
+    <div class="shot top"><img src="img/main.png" width="1568" height="972" alt="The Cheesestrap window: a menu on the left, the installed and latest Roblox version with a play button on the right, and a log below."></div>
 
     <section class="row">
       <div class="text">
@@ -59,21 +66,24 @@
         <p>Turn off what you don't want, check for updates or repair the WebView2 runtime that Roblox needs for its login.</p>
         <p>You can use the mouse or only the keyboard.</p>
       </div>
-      <img class="shot" src="img/settings.png" width="1568" height="972" loading="lazy" alt="The settings page with switches for Discord, logs and key hints, and buttons to check for updates and uninstall Roblox.">
+      <picture class="settings">
+        <source media="(max-width: 48rem)" srcset="img/settings-close.png" width="1192" height="600">
+        <img class="shot" src="img/settings.png" width="1568" height="972" loading="lazy" alt="The settings page with switches for Discord, logs and key hints, and buttons to check for updates and uninstall Roblox.">
+      </picture>
     </section>
 
     <section class="panel">
       <h2>also in there</h2>
       <dl class="list">
-        <dt>Roblox Studio</dt>
+        <dt><svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>Roblox Studio</dt>
         <dd>Has its own page. Edit links on the website and place files open in it.</dd>
-        <dt>Discord</dt>
+        <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</dt>
         <dd>Shows the game you are playing on your profile. One switch turns it off.</dd>
-        <dt>Tray icon</dt>
+        <dt><svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM2 15.5h20M17.5 17.75h1"/></svg>Tray icon</dt>
         <dd>Open the game's page or close Roblox from next to the clock.</dd>
-        <dt>Updates</dt>
+        <dt><svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>Updates</dt>
         <dd>Cheesestrap updates itself, and verifies each new setup before running it.</dd>
-        <dt>Clean removal</dt>
+        <dt><svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>Clean removal</dt>
         <dd>Uninstalls Roblox and Studio completely, the official ones too.</dd>
       </dl>
     </section>
@@ -81,22 +91,22 @@
     <section class="panel" id="questions">
       <h2>questions</h2>
       <div class="faq">
-        <div>
-          <h3>Is this made by Roblox?</h3>
+        <details open>
+          <summary><h3>Is this made by Roblox?</h3></summary>
           <p>No. Cheesestrap is a community project and not affiliated with Roblox Corporation. The Roblox it installs is the original one, downloaded from Roblox's own servers.</p>
-        </div>
-        <div>
-          <h3>Why does Windows warn me about the setup?</h3>
+        </details>
+        <details open>
+          <summary><h3>Why does Windows warn me about the setup?</h3></summary>
           <p>The setup is not signed with a paid certificate, so Windows may say it doesn't know the publisher. Only download it from here or from GitHub, where you can read all of the code.</p>
-        </div>
-        <div>
-          <h3>Does it change the game?</h3>
+        </details>
+        <details open>
+          <summary><h3>Does it change the game?</h3></summary>
           <p>No. It downloads, updates and starts Roblox. It doesn't modify Roblox's program files or give you anything other players don't have.</p>
-        </div>
-        <div>
-          <h3>How do I remove it?</h3>
+        </details>
+        <details open>
+          <summary><h3>How do I remove it?</h3></summary>
           <p>Uninstall Cheesestrap from the Windows settings like any other app. The Roblox it installed, its logs and its settings go with it.</p>
-        </div>
+        </details>
       </div>
     </section>
   </main>
@@ -109,5 +119,24 @@
       <a href="https://github.com/Cheesestrap/Cheesestrap/blob/main/LICENSE">GPL-3.0</a>
     </div>
   </footer>
+
+  <script>
+    // on a small screen the questions start closed
+    if (matchMedia("(max-width: 48rem)").matches)
+      document.querySelectorAll(".faq details").forEach(d => { d.open = false; });
+
+    const share = document.getElementById("share");
+    share.addEventListener("click", async () => {
+      const url = "https://cheesestrap.github.io/";
+      try {
+        if (navigator.share) return await navigator.share({ title: "Cheesestrap", url });
+        await navigator.clipboard.writeText(url);
+        share.lastElementChild.textContent = "Link copied";
+      } catch (e) {
+        // closing the share sheet ends up here too
+        if (e.name !== "AbortError") share.lastElementChild.textContent = "cheesestrap.github.io";
+      }
+    });
+  </script>
 </body>
 </html>
