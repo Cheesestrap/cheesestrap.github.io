@@ -108,7 +108,7 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.3; letter-spacing:
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); max-width: 34rem; margin-inline: auto; }
 .phones .shot { border-radius: 1.25rem; }
 .phones .shot:last-child { margin-top: 2.5rem; }
-.text .soon { color: var(--cream); }
+.text .button { margin-top: .75rem; }
 
 /* the boxes of the app, title sitting in the border */
 .panel { position: relative; margin-top: clamp(4.5rem, 10vw, 8rem); border: 1px solid var(--crust); border-radius: .75rem; padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem); }
@@ -127,10 +127,12 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.3; letter-spacing:
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(4rem, 8vw, 6rem); padding-block: 2rem 3rem; font-size: .875rem; color: var(--soft); }
 footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
-.on-phone { display: none; }
+.on-phone, .on-android { display: none; }
+.android .on-android { display: block; }
+.android .button.on-android { display: inline-flex; }
 .phone .on-phone { display: block; }
 .phone .button.on-phone { display: inline-flex; }
-.phone .on-pc { display: none; }
+.phone .on-pc, .android .on-pc { display: none; }
 
 @media (max-width: 48rem) {
   .wide, nav .wide { display: none; }
