@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheesestrap, a small Roblox launcher for Windows</title>
+  <meta name="description" content="Cheesestrap installs Roblox and Roblox Studio, keeps them up to date and shows your game on Discord. Free and open source, for Windows.">
+  <meta name="theme-color" content="#1d130a">
+  <link rel="canonical" href="https://cheesestrap.github.io/">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/logo-32.png">
+  <link rel="apple-touch-icon" href="img/logo-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cheesestrap">
+  <meta property="og:description" content="A small Roblox launcher for Windows. Free and open source.">
+  <meta property="og:url" content="https://cheesestrap.github.io/">
+  <meta property="og:image" content="https://cheesestrap.github.io/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="font/Hack-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap">
+    <a class="brand" href="/"><img src="img/logo-256.png" width="32" height="32" alt="">Cheesestrap</a>
+    <nav aria-label="Main">
+      <a href="#questions">Questions</a>
+      <a href="https://github.com/Cheesestrap/Cheesestrap">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <h1>A small Roblox launcher for Windows</h1>
+      <p class="lead">Cheesestrap installs Roblox, updates it before every launch and stays out of your way while you play.</p>
+      <div class="actions">
+        <a class="button main" href="https://github.com/Cheesestrap/Cheesestrap/releases/latest/download/Cheesestrap-Setup.exe">Download for Windows</a>
+        <a class="button" href="https://github.com/Cheesestrap/Cheesestrap">View the source</a>
+      </div>
+      <p class="needs">Free and open source. Windows 10 or 11, 64-bit, about 8 MB.</p>
+    </section>
+
+    <img class="shot top" src="img/main.png" width="1568" height="972" alt="The Cheesestrap window: a menu on the left, the installed and latest Roblox version with a play button on the right, and a log below.">
+
+    <section class="row">
+      <div class="text">
+        <h2>Press play, get the game</h2>
+        <p>The play button on the Roblox website opens Cheesestrap. It checks for a new Roblox version, installs it if there is one and starts your game.</p>
+        <p>A small launch screen shows how far along it is.</p>
+      </div>
+      <img class="shot" src="img/launch.png" width="920" height="578" loading="lazy" alt="The launch screen: the cheese logo, the words starting roblox and a progress bar.">
+    </section>
+
+    <section class="row flip">
+      <div class="text">
+        <h2>Few settings, all on one page</h2>
+        <p>Turn off what you don't want, check for updates or repair the WebView2 runtime that Roblox needs for its login.</p>
+        <p>You can use the mouse or only the keyboard.</p>
+      </div>
+      <img class="shot" src="img/settings.png" width="1568" height="972" loading="lazy" alt="The settings page with switches for Discord, logs and key hints, and buttons to check for updates and uninstall Roblox.">
+    </section>
+
+    <section class="panel">
+      <h2>also in there</h2>
+      <dl class="list">
+        <dt>Roblox Studio</dt>
+        <dd>Has its own page. Edit links on the website and place files open in it.</dd>
+        <dt>Discord</dt>
+        <dd>Shows the game you are playing on your profile. One switch turns it off.</dd>
+        <dt>Tray icon</dt>
+        <dd>Open the game's page or close Roblox from next to the clock.</dd>
+        <dt>Updates</dt>
+        <dd>Cheesestrap updates itself, and verifies each new setup before running it.</dd>
+        <dt>Clean removal</dt>
+        <dd>Uninstalls Roblox and Studio completely, the official ones too.</dd>
+      </dl>
+    </section>
+
+    <section class="panel" id="questions">
+      <h2>questions</h2>
+      <div class="faq">
+        <div>
+          <h3>Is this made by Roblox?</h3>
+          <p>No. Cheesestrap is a community project and not affiliated with Roblox Corporation. The Roblox it installs is the original one, downloaded from Roblox's own servers.</p>
+        </div>
+        <div>
+          <h3>Why does Windows warn me about the setup?</h3>
+          <p>The setup is not signed with a paid certificate, so Windows may say it doesn't know the publisher. Only download it from here or from GitHub, where you can read all of the code.</p>
+        </div>
+        <div>
+          <h3>Does it change the game?</h3>
+          <p>No. It downloads, updates and starts Roblox. It doesn't modify Roblox's program files or give you anything other players don't have.</p>
+        </div>
+        <div>
+          <h3>How do I remove it?</h3>
+          <p>Uninstall Cheesestrap from the Windows settings like any other app. The Roblox it installed, its logs and its settings go with it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Not affiliated with Roblox Corporation.</span>
+    <div>
+      <a href="https://github.com/Cheesestrap/Cheesestrap/releases/latest">Release notes</a>
+      <a href="https://github.com/Cheesestrap/Cheesestrap/issues">Report a problem</a>
+      <a href="https://github.com/Cheesestrap/Cheesestrap/blob/main/LICENSE">GPL-3.0</a>
+    </div>
+  </footer>
+</body>
+</html>

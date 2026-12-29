@@ -1,0 +1,105 @@
+/* Same colours and font as the app, see src/theme.rs there. */
+@font-face {
+  font-family: Hack;
+  src: url(font/Hack-Regular.ttf) format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #1d130a;
+  --panel: #2a1c0e;
+  --cheese: #ffc93c;
+  --melt: #ff9f1c;
+  --cream: #fff3d6;
+  --soft: #cdb48a;
+  --crust: #8a5a2b;
+  --button: #54381b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font: 400 1rem/1.7 Hack, ui-monospace, Consolas, monospace;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3, dt { font-weight: 400; text-wrap: balance; }
+p, dd { text-wrap: pretty; }
+
+a { color: var(--cheese); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { color: var(--melt); }
+:focus-visible { outline: 2px solid var(--cheese); outline-offset: 4px; border-radius: .3rem; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* top */
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+.brand { display: flex; align-items: center; gap: .7rem; color: var(--cheese); text-decoration: none; font-size: 1.1rem; }
+nav { display: flex; gap: 1.75rem; }
+nav a { color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--cheese); }
+
+/* hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
+h1 { font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.15; letter-spacing: -.04em; max-width: 21ch; }
+.lead { margin-top: 1.5rem; max-width: 54ch; color: var(--soft); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.25rem; }
+.button { padding: .8rem 1.4rem; border-radius: .6rem; text-decoration: none; background: var(--button); color: var(--cream); }
+.button:hover { background: #6a4823; color: var(--cream); }
+.button.main { background: var(--cheese); color: var(--bg); }
+.button.main:hover { background: var(--melt); color: var(--bg); }
+.needs { margin-top: 1.1rem; font-size: .875rem; color: var(--soft); }
+
+.shot { border: 1px solid var(--button); border-radius: .75rem; background: var(--panel); width: 100%; }
+
+/* the lower half of the window is empty, let it fade out */
+.shot.top { aspect-ratio: 1568 / 640; object-fit: cover; object-position: top; border-bottom: 0; border-radius: .75rem .75rem 0 0; mask-image: linear-gradient(#000 60%, transparent); }
+
+/* two columns, text and picture */
+.row { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-top: clamp(4.5rem, 10vw, 8rem); }
+.row.flip { grid-template-columns: 1.25fr 1fr; }
+.row.flip .text { order: 2; }
+h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.3; letter-spacing: -.03em; color: var(--cheese); }
+.text p { margin-top: 1rem; color: var(--soft); max-width: 46ch; }
+
+/* the boxes of the app, title sitting in the border */
+.panel { position: relative; margin-top: clamp(4.5rem, 10vw, 8rem); border: 1px solid var(--crust); border-radius: .75rem; padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem); }
+.panel > h2 { position: absolute; top: 0; left: 1rem; translate: 0 -50%; padding-inline: .6rem; background: var(--bg); font-size: 1.1rem; letter-spacing: 0; }
+.list { display: grid; grid-template-columns: 13rem 1fr; gap: 1.1rem 2rem; }
+.list dt { color: var(--cream); }
+.list dd { color: var(--soft); max-width: 60ch; }
+
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 5vw, 4rem); }
+.faq h3 { font-size: 1rem; }
+.faq p { margin-top: .5rem; color: var(--soft); font-size: .9375rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(4rem, 8vw, 6rem); padding-block: 2rem 3rem; font-size: .875rem; color: var(--soft); }
+footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+@media (max-width: 48rem) {
+  .row, .row.flip, .faq { grid-template-columns: minmax(0, 1fr); }
+  .row.flip .text { order: 0; }
+  .list { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .list dd { margin-bottom: 1rem; }
+  .list dd:last-child { margin-bottom: 0; }
+  nav { gap: 1.1rem; font-size: .9375rem; }
+}
+
+@media (max-width: 26rem) {
+  .actions .button { width: 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
