@@ -47,7 +47,33 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* top */
 header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
-.brand { display: flex; align-items: center; gap: .7rem; color: var(--cheese); text-decoration: none; font-size: 1.1rem; }
+.brand { display: flex; align-items: center; gap: .7rem; color: var(--cheese); text-decoration: none; font-size: 1.25rem; }
+
+/* The shine of the title bar, with the numbers from the app: a light 72px wide
+   passes the name at 130px a second, then rests. In em, its text is 15px. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .shine {
+    --gold: #d6a426;
+    --light: #ffe896;
+    color: transparent;
+    background: var(--gold) no-repeat -5.07em 0 / 4.8em 100%;
+    background-image: linear-gradient(90deg,
+      var(--gold),
+      color-mix(in srgb-linear, var(--light) 6%, var(--gold)) 12.5%,
+      color-mix(in srgb-linear, var(--light) 25%, var(--gold)) 25%,
+      color-mix(in srgb-linear, var(--light) 56%, var(--gold)) 37.5%,
+      var(--light) 50%,
+      color-mix(in srgb-linear, var(--light) 56%, var(--gold)) 62.5%,
+      color-mix(in srgb-linear, var(--light) 25%, var(--gold)) 75%,
+      color-mix(in srgb-linear, var(--light) 6%, var(--gold)) 87.5%,
+      var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 3.23s linear infinite;
+  }
+}
+@keyframes shine { to { background-position: 22.93em 0; } }
+
 nav { display: flex; gap: 1.75rem; }
 nav a { color: var(--soft); text-decoration: none; }
 nav a:hover { color: var(--cheese); }
@@ -102,4 +128,7 @@ footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   .actions .button { width: 100%; text-align: center; }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  /* the shine stays, it only changes a colour and nothing moves */
+}
