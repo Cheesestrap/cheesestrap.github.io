@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cheesestrap, a small Roblox launcher for Windows</title>
-  <meta name="description" content="Cheesestrap installs Roblox and Roblox Studio, keeps them up to date and shows your game on Discord. Free and open source, for Windows.">
+  <title>Cheesestrap, a small Roblox launcher for Windows and Android</title>
+  <meta name="description" content="Cheesestrap installs Roblox and Roblox Studio, keeps them up to date and shows your game on Discord. Free and open source, for Windows and soon for Android.">
   <meta name="theme-color" content="#1d130a">
   <link rel="canonical" href="https://cheesestrap.github.io/">
   <link rel="icon" type="image/png" sizes="32x32" href="img/logo-32.png">
   <link rel="apple-touch-icon" href="img/logo-180.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Cheesestrap">
-  <meta property="og:description" content="A small Roblox launcher for Windows. Free and open source.">
+  <meta property="og:description" content="A small Roblox launcher for Windows and Android. Free and open source.">
   <meta property="og:url" content="https://cheesestrap.github.io/">
   <meta property="og:image" content="https://cheesestrap.github.io/img/social.png">
   <meta property="og:image:width" content="1200">
@@ -31,6 +31,8 @@
   <header class="wrap">
     <a class="brand" href="/"><img src="img/logo-256.png" width="32" height="32" alt=""><span class="shine">Cheesestrap</span></a>
     <nav aria-label="Main">
+      <a class="wide" href="#windows">Windows</a>
+      <a class="wide" href="#android">Android</a>
       <a class="wide" href="#questions">Questions</a>
       <a href="https://github.com/Cheesestrap/Cheesestrap"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
     </nav>
@@ -38,18 +40,18 @@
 
   <main id="main" class="wrap">
     <section class="hero">
-      <h1>A small Roblox launcher for Windows</h1>
+      <h1>A small Roblox launcher for Windows and Android</h1>
       <p class="lead">Cheesestrap installs Roblox, updates it before every launch and stays out of your way while you play.</p>
       <div class="actions">
         <a class="button main on-pc" href="https://github.com/Cheesestrap/Cheesestrap/releases/latest/download/Cheesestrap-Setup.exe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z"/></svg>Download for Windows</a>
         <button class="button main on-phone" id="share" type="button"><svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></svg><span>Send link to my PC</span></button>
         <a class="button" href="https://github.com/Cheesestrap/Cheesestrap"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>View the source</a>
       </div>
-      <p class="needs on-pc">Free and open source. Windows 10 or 11, 64-bit, about 8 MB.</p>
-      <p class="needs on-phone">Cheesestrap runs on Windows 10 and 11. Send yourself the link and open it there.</p>
+      <p class="needs on-pc">Free and open source. Windows 10 or 11, 64-bit, about 8 MB. The <a href="#android">Android app</a> is not out yet.</p>
+      <p class="needs on-phone">The Windows version is out, send yourself the link and open it there. The <a href="#android">Android app</a> is on its way.</p>
     </section>
 
-    <div class="shot top"><img src="img/main.png" width="1568" height="972" alt="The Cheesestrap window: a menu on the left, the installed and latest Roblox version with a play button on the right, and a log below."></div>
+    <div class="shot top" id="windows"><img src="img/main.png" width="1568" height="972" alt="The Cheesestrap window: a menu on the left, the installed and latest Roblox version with a play button on the right, and a log below."></div>
 
     <section class="row">
       <div class="text">
@@ -84,8 +86,21 @@
       </picture>
     </section>
 
+    <section class="row android" id="android">
+      <div class="text">
+        <h2>The same for your phone</h2>
+        <p>One button installs Roblox, updates it when there is a new version and starts it. The file has to be signed by Roblox, or it is not installed.</p>
+        <p>With the free app Shizuku you can change a few graphics options too. Everything else works without it.</p>
+        <p class="soon">Not out yet. It is being tested and needs Android 8 or newer. The code is <a href="https://github.com/Cheesestrap/Cheesestrap/tree/main/android">on GitHub</a>.</p>
+      </div>
+      <div class="phones">
+        <img class="shot" src="img/android-install.png" width="1080" height="2210" loading="lazy" alt="Cheesestrap on a phone without Roblox: a progress bar shows how much of Roblox is downloaded.">
+        <img class="shot" src="img/android-main.png" width="1080" height="2210" loading="lazy" alt="Cheesestrap on a phone: Roblox is up to date, below are the graphics options and a big play button.">
+      </div>
+    </section>
+
     <section class="panel">
-      <h2>also in there</h2>
+      <h2>also on windows</h2>
       <dl class="list">
         <dt><svg class="icon line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>Roblox Studio</dt>
         <dd>Has its own page. Edit links on the website and place files open in it.</dd>
@@ -105,7 +120,7 @@
       <div class="faq">
         <details open>
           <summary><h3>Is this made by Roblox?</h3></summary>
-          <p>No. Cheesestrap is a community project and not affiliated with Roblox Corporation. The Roblox it installs is the original one, downloaded from Roblox's own servers.</p>
+          <p>No. Cheesestrap is a community project and not affiliated with Roblox Corporation. The Roblox it installs is the original one. On Windows it comes from Roblox's own servers. Those don't offer the Android app, so there it comes from APKPure and is only installed if Roblox signed it.</p>
         </details>
         <details open>
           <summary><h3>Why does Windows warn me about the setup?</h3></summary>

@@ -104,6 +104,12 @@ h1 { font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.15; letter-spacing: -
 h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.3; letter-spacing: -.03em; color: var(--cheese); }
 .text p { margin-top: 1rem; color: var(--soft); max-width: 46ch; }
 
+/* two phones next to each other, the second one a bit lower */
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); max-width: 34rem; margin-inline: auto; }
+.phones .shot { border-radius: 1.25rem; }
+.phones .shot:last-child { margin-top: 2.5rem; }
+.text .soon { color: var(--cream); }
+
 /* the boxes of the app, title sitting in the border */
 .panel { position: relative; margin-top: clamp(4.5rem, 10vw, 8rem); border: 1px solid var(--crust); border-radius: .75rem; padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem); }
 .panel > h2 { position: absolute; top: 0; left: 1rem; translate: 0 -50%; padding-inline: .6rem; background: var(--bg); font-size: 1.1rem; letter-spacing: 0; }
@@ -143,6 +149,10 @@ footer div { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   .close .shot { border: 0; border-radius: 0; mask-image: linear-gradient(#000 82%, transparent); }
   /* trims the empty sides, so the text gets bigger */
   .shot[src*="launch"] { aspect-ratio: 5 / 4; object-fit: cover; }
+
+  .phones { margin-inline: 0; }
+  .phones .shot { border-radius: .9rem; }
+  .phones .shot:last-child { margin-top: 1.5rem; }
 
   .row, .panel { --gap: 4rem; }
   .row { padding-top: var(--gap); gap: 1.75rem; }
